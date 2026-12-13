@@ -1,0 +1,423 @@
+{
+  "name": "clawhunt-2736-brand-icon-set",
+  "grid": 24,
+  "stroke_width": 1.5,
+  "variants": [
+    "line",
+    "fill"
+  ],
+  "count": {
+    "icons": 24,
+    "files": 48
+  },
+  "icons": [
+    {
+      "slug": "enterprise",
+      "name_zh": "会员企业",
+      "name_en": "Enterprise Account",
+      "metaphor": "一栋带两扇窗与入口的楼体，代表作为组织实体的会员企业。",
+      "usage": [
+        "会员数据中台 · 企业列表行首",
+        "CRM · 企业详情页标题",
+        "资源对接 · 供方主体标识"
+      ],
+      "tags": [
+        "org",
+        "company"
+      ],
+      "line_file": "icons/line/ic-enterprise-line.svg",
+      "fill_file": "icons/fill/ic-enterprise-fill.svg"
+    },
+    {
+      "slug": "member",
+      "name_zh": "会员",
+      "name_en": "Member",
+      "metaphor": "单人胸像嵌在方框头像位里，代表平台内的单个会员账号。",
+      "usage": [
+        "会员数据中台 · 会员列表头像位",
+        "小程序会员端 · 我的页身份标识",
+        "管理驾驶舱 · 会员规模卡片"
+      ],
+      "tags": [
+        "people",
+        "account"
+      ],
+      "line_file": "icons/line/ic-member-line.svg",
+      "fill_file": "icons/fill/ic-member-fill.svg"
+    },
+    {
+      "slug": "contact",
+      "name_zh": "联系人",
+      "name_en": "Contact Person",
+      "metaphor": "一大一小两个人形并排，代表会员企业下承担对接的具体联系人。",
+      "usage": [
+        "CRM · 联系人列表行首",
+        "招商工作台 · 对接人字段",
+        "合同 · 签约代表人标签"
+      ],
+      "tags": [
+        "people",
+        "crm"
+      ],
+      "line_file": "icons/line/ic-contact-line.svg",
+      "fill_file": "icons/fill/ic-contact-fill.svg"
+    },
+    {
+      "slug": "contract",
+      "name_zh": "合同",
+      "name_en": "Contract",
+      "metaphor": "文档页右下压一枚圆形印章，代表已用印的合同文本。",
+      "usage": [
+        "合同管理 · 合同列表行首",
+        "审批 · 待签合同类型标识",
+        "账单 · 合同与账单关联入口"
+      ],
+      "tags": [
+        "document",
+        "legal"
+      ],
+      "line_file": "icons/line/ic-contract-line.svg",
+      "fill_file": "icons/fill/ic-contract-fill.svg"
+    },
+    {
+      "slug": "lease",
+      "name_zh": "租约",
+      "name_en": "Lease",
+      "metaphor": "文档页旁放一把钥匙，代表以空间使用权为标的的租赁合同。",
+      "usage": [
+        "招商工作台 · 租约列表行首",
+        "工位 / 独立办公室 · 当前租约入口",
+        "合同管理 · 租约与合同分组页签"
+      ],
+      "tags": [
+        "document",
+        "space"
+      ],
+      "line_file": "icons/line/ic-lease-line.svg",
+      "fill_file": "icons/fill/ic-lease-fill.svg"
+    },
+    {
+      "slug": "workstation",
+      "name_zh": "工位",
+      "name_en": "Workstation",
+      "metaphor": "桌面横线上一台显示器与键盘，代表可被单独占用的一个工位。",
+      "usage": [
+        "空间运营 · 工位列表行首",
+        "会员端 · 预约工位卡片",
+        "招商工作台 · 工位空置率看板"
+      ],
+      "tags": [
+        "space",
+        "desk"
+      ],
+      "line_file": "icons/line/ic-workstation-line.svg",
+      "fill_file": "icons/fill/ic-workstation-fill.svg"
+    },
+    {
+      "slug": "office",
+      "name_zh": "独立办公室",
+      "name_en": "Private Office",
+      "metaphor": "房间方框内开一扇带把手的门，代表可整间出租的独立办公室。",
+      "usage": [
+        "空间运营 · 房型列表行首",
+        "会员端 · 独立办公室详情页",
+        "招商工作台 · 房源平面图图例"
+      ],
+      "tags": [
+        "space",
+        "room"
+      ],
+      "line_file": "icons/line/ic-office-line.svg",
+      "fill_file": "icons/fill/ic-office-fill.svg"
+    },
+    {
+      "slug": "meeting-room",
+      "name_zh": "会议室",
+      "name_en": "Meeting Room",
+      "metaphor": "长桌四周四个座位点，代表按时段预约的会议室。",
+      "usage": [
+        "空间运营 · 会议室列表行首",
+        "会员端 · 预约会议室页",
+        "活动 · 场地类型标识"
+      ],
+      "tags": [
+        "space",
+        "booking"
+      ],
+      "line_file": "icons/line/ic-meeting-room-line.svg",
+      "fill_file": "icons/fill/ic-meeting-room-fill.svg"
+    },
+    {
+      "slug": "event",
+      "name_zh": "活动",
+      "name_en": "Event",
+      "metaphor": "日历页中点一颗四角星，代表被单独标注出来的一场活动。",
+      "usage": [
+        "活动运营 · 活动列表行首",
+        "会员端 · 活动报名详情页",
+        "管理驾驶舱 · 本月活动场次卡片"
+      ],
+      "tags": [
+        "activity",
+        "calendar"
+      ],
+      "line_file": "icons/line/ic-event-line.svg",
+      "fill_file": "icons/fill/ic-event-fill.svg"
+    },
+    {
+      "slug": "registration",
+      "name_zh": "报名",
+      "name_en": "Registration",
+      "metaphor": "夹板清单中央一个加号，代表把报名者新增进名单。",
+      "usage": [
+        "活动运营 · 报名表列表",
+        "会员端 · 活动报名按钮",
+        "签到 · 报名与签到人数对照"
+      ],
+      "tags": [
+        "activity",
+        "form"
+      ],
+      "line_file": "icons/line/ic-registration-line.svg",
+      "fill_file": "icons/fill/ic-registration-fill.svg"
+    },
+    {
+      "slug": "check-in",
+      "name_zh": "签到",
+      "name_en": "Check-in",
+      "metaphor": "定位针内嵌一个对勾，代表本人到场并完成签到。",
+      "usage": [
+        "签到 · 签到台扫码结果页",
+        "会员端 · 到场签到按钮",
+        "活动运营 · 实到人数统计"
+      ],
+      "tags": [
+        "activity",
+        "presence"
+      ],
+      "line_file": "icons/line/ic-check-in-line.svg",
+      "fill_file": "icons/fill/ic-check-in-fill.svg"
+    },
+    {
+      "slug": "opportunity",
+      "name_zh": "商机",
+      "name_en": "Opportunity",
+      "metaphor": "一条直指右上的箭头折线，代表正在推进、可转化为成交的机会。",
+      "usage": [
+        "资源对接 · 商机列表行首",
+        "招商工作台 · 商机阶段看板",
+        "管理驾驶舱 · 商机转化率卡片"
+      ],
+      "tags": [
+        "crm",
+        "growth"
+      ],
+      "line_file": "icons/line/ic-opportunity-line.svg",
+      "fill_file": "icons/fill/ic-opportunity-fill.svg"
+    },
+    {
+      "slug": "resource-link",
+      "name_zh": "资源对接",
+      "name_en": "Resource Match",
+      "metaphor": "两个圆节点由一条横线相连，代表供需双方在平台上建立连接。",
+      "usage": [
+        "资源对接 · 对接记录列表",
+        "会员端 · 一键对接按钮",
+        "需求 · 供需匹配结果页"
+      ],
+      "tags": [
+        "match",
+        "network"
+      ],
+      "line_file": "icons/line/ic-resource-link-line.svg",
+      "fill_file": "icons/fill/ic-resource-link-fill.svg"
+    },
+    {
+      "slug": "demand",
+      "name_zh": "需求",
+      "name_en": "Demand",
+      "metaphor": "一个带尾巴的气泡内有两行短句，代表会员说出来的具体诉求。",
+      "usage": [
+        "资源对接 · 需求池列表",
+        "会员端 · 发布需求入口",
+        "招商工作台 · 待响应需求提醒"
+      ],
+      "tags": [
+        "match",
+        "request"
+      ],
+      "line_file": "icons/line/ic-demand-line.svg",
+      "fill_file": "icons/fill/ic-demand-fill.svg"
+    },
+    {
+      "slug": "kb-doc",
+      "name_zh": "知识库文档",
+      "name_en": "Knowledge Doc",
+      "metaphor": "一本摊开的书、左右两页分开，代表沉淀在知识库中的文档。",
+      "usage": [
+        "知识库 · 文档树节点",
+        "SOP 工作台 · 引用文档入口",
+        "员工 AI 助手 · 检索来源标注"
+      ],
+      "tags": [
+        "knowledge",
+        "document"
+      ],
+      "line_file": "icons/line/ic-kb-doc-line.svg",
+      "fill_file": "icons/fill/ic-kb-doc-fill.svg"
+    },
+    {
+      "slug": "sop-flow",
+      "name_zh": "SOP 流程",
+      "name_en": "SOP Flow",
+      "metaphor": "三个方块由折线串联并向右分叉，代表有先后顺序与分支的标准流程。",
+      "usage": [
+        "SOP 工作台 · 流程列表行首",
+        "SOP 工作台 · 流程节点画布图例",
+        "审批 · 流程归属标识"
+      ],
+      "tags": [
+        "process",
+        "workflow"
+      ],
+      "line_file": "icons/line/ic-sop-flow-line.svg",
+      "fill_file": "icons/fill/ic-sop-flow-fill.svg"
+    },
+    {
+      "slug": "task",
+      "name_zh": "任务",
+      "name_en": "Task",
+      "metaphor": "三行勾选框与条目线，代表可勾选的待办清单。",
+      "usage": [
+        "SOP 工作台 · 任务列表行首",
+        "招商工作台 · 我的待办卡片",
+        "员工 AI 助手 · 生成任务标记"
+      ],
+      "tags": [
+        "process",
+        "task"
+      ],
+      "line_file": "icons/line/ic-task-line.svg",
+      "fill_file": "icons/fill/ic-task-fill.svg"
+    },
+    {
+      "slug": "approval",
+      "name_zh": "审批",
+      "name_en": "Approval",
+      "metaphor": "一枚带手柄的方形印章内部一个对勾，代表逐级批复并通过。",
+      "usage": [
+        "审批 · 审批单列表行首",
+        "审批 · 待我审批入口角标",
+        "合同 / 账单 · 已审批状态"
+      ],
+      "tags": [
+        "process",
+        "approve"
+      ],
+      "line_file": "icons/line/ic-approval-line.svg",
+      "fill_file": "icons/fill/ic-approval-fill.svg"
+    },
+    {
+      "slug": "billing",
+      "name_zh": "账单",
+      "name_en": "Invoice",
+      "metaphor": "底边为锯齿的收据与三行金额，代表一张可逐项核对的账单。",
+      "usage": [
+        "账单 · 账单列表行首",
+        "会员端 · 待缴账单详情",
+        "管理驾驶舱 · 应收金额卡片"
+      ],
+      "tags": [
+        "finance",
+        "invoice"
+      ],
+      "line_file": "icons/line/ic-billing-line.svg",
+      "fill_file": "icons/fill/ic-billing-fill.svg"
+    },
+    {
+      "slug": "dashboard",
+      "name_zh": "管理驾驶舱",
+      "name_en": "Dashboard",
+      "metaphor": "半圆刻度盘加一根指针，代表汇总关键经营指标的一块仪表盘。",
+      "usage": [
+        "管理驾驶舱 · 一级导航",
+        "管理驾驶舱 · 指标卡片标题",
+        "员工 AI 助手 · 查询指标回复"
+      ],
+      "tags": [
+        "analytics",
+        "gauge"
+      ],
+      "line_file": "icons/line/ic-dashboard-line.svg",
+      "fill_file": "icons/fill/ic-dashboard-fill.svg"
+    },
+    {
+      "slug": "tag",
+      "name_zh": "标签",
+      "name_en": "Tag",
+      "metaphor": "左端开孔、右端收尖的吊牌，代表可挂到多个对象上的标签。",
+      "usage": [
+        "会员数据中台 · 企业标签",
+        "CRM · 商机标签筛选",
+        "知识库 · 文档标签"
+      ],
+      "tags": [
+        "meta",
+        "label"
+      ],
+      "line_file": "icons/line/ic-tag-line.svg",
+      "fill_file": "icons/fill/ic-tag-fill.svg"
+    },
+    {
+      "slug": "staff-ai",
+      "name_zh": "员工 AI 助手",
+      "name_en": "Staff AI Assistant",
+      "metaphor": "单人胸像右上浮一颗四角星，代表只服务内部员工的 AI 助手。",
+      "usage": [
+        "知识库 / SOP 工作台 · 右下角助手入口",
+        "每个列表页 · 助手浮动按钮",
+        "员工工作台 · 助手会话标题"
+      ],
+      "tags": [
+        "assistant",
+        "ai"
+      ],
+      "line_file": "icons/line/ic-staff-ai-line.svg",
+      "fill_file": "icons/fill/ic-staff-ai-fill.svg"
+    },
+    {
+      "slug": "concierge",
+      "name_zh": "管家",
+      "name_en": "Member Concierge",
+      "metaphor": "戴耳麦的人头与话筒臂，代表面向会员的贴身服务助手。",
+      "usage": [
+        "小程序会员端 · 管家入口",
+        "会员端 · 会话页标题",
+        "活动 / 租约 · 管家协助入口"
+      ],
+      "tags": [
+        "assistant",
+        "service"
+      ],
+      "line_file": "icons/line/ic-concierge-line.svg",
+      "fill_file": "icons/fill/ic-concierge-fill.svg"
+    },
+    {
+      "slug": "founder-podcast",
+      "name_zh": "创始人播客",
+      "name_en": "Founder Podcast",
+      "metaphor": "立式话筒与两侧声波，代表创始人出镜的一档音频节目。",
+      "usage": [
+        "官网 · 播客栏目入口",
+        "小程序会员端 · 播客列表行首",
+        "活动 · 播客录制专场"
+      ],
+      "tags": [
+        "media",
+        "audio"
+      ],
+      "line_file": "icons/line/ic-founder-podcast-line.svg",
+      "fill_file": "icons/fill/ic-founder-podcast-fill.svg"
+    }
+  ]
+}

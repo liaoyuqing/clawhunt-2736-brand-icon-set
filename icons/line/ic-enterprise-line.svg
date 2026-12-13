@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-enterprise-line-title">
+  <title id="ic-enterprise-line-title">会员企业</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.8 10.6H9.2A0.6 0.6 0 0 1 9.8 11.2V20.2A0.6 0.6 0 0 1 9.2 20.8H4.8A0.6 0.6 0 0 1 4.2 20.2V11.2A0.6 0.6 0 0 1 4.8 10.6Z"/>
+    <path d="M12 4.4H19.2A0.6 0.6 0 0 1 19.8 5V20.2A0.6 0.6 0 0 1 19.2 20.8H12A0.6 0.6 0 0 1 11.4 20.2V5A0.6 0.6 0 0 1 12 4.4Z"/>
+    <path d="M13.4 7.6H14.5A0.4 0.4 0 0 1 14.9 8V9.1A0.4 0.4 0 0 1 14.5 9.5H13.4A0.4 0.4 0 0 1 13 9.1V8A0.4 0.4 0 0 1 13.4 7.6Z"/>
+    <path d="M16.7 7.6H17.8A0.4 0.4 0 0 1 18.2 8V9.1A0.4 0.4 0 0 1 17.8 9.5H16.7A0.4 0.4 0 0 1 16.3 9.1V8A0.4 0.4 0 0 1 16.7 7.6Z"/>
+    <path d="M14.9 15.8H16.3A0.4 0.4 0 0 1 16.7 16.2V20.4A0.4 0.4 0 0 1 16.3 20.8H14.9A0.4 0.4 0 0 1 14.5 20.4V16.2A0.4 0.4 0 0 1 14.9 15.8Z"/>
+    <path d="M2.8 20.8L21.2 20.8"/>
+  </g>
+</svg>

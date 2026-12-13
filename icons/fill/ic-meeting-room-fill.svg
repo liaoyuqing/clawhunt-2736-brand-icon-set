@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-meeting-room-fill-title">
+  <title id="ic-meeting-room-fill-title">会议室</title>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M7.2 10.6H16.8A1.2 1.2 0 0 1 18 11.8V14A1.2 1.2 0 0 1 16.8 15.2H7.2A1.2 1.2 0 0 1 6 14V11.8A1.2 1.2 0 0 1 7.2 10.6Z"/>
+    <path d="M7 8.3A1.7 1.7 0 1 0 10.4 8.3A1.7 1.7 0 1 0 7 8.3Z"/>
+    <path d="M13.6 8.3A1.7 1.7 0 1 0 17 8.3A1.7 1.7 0 1 0 13.6 8.3Z"/>
+    <path d="M7 17.5A1.7 1.7 0 1 0 10.4 17.5A1.7 1.7 0 1 0 7 17.5Z"/>
+    <path d="M13.6 17.5A1.7 1.7 0 1 0 17 17.5A1.7 1.7 0 1 0 13.6 17.5Z"/>
+  </g>
+</svg>

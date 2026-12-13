@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-demand-fill-title">
+  <title id="ic-demand-fill-title">需求</title>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M6.4 4.2H17.6A3 3 0 0 1 20.6 7.2V13.8A3 3 0 0 1 17.6 16.8H6.4A3 3 0 0 1 3.4 13.8V7.2A3 3 0 0 1 6.4 4.2ZM8.05 7.6H15.95A0.65 0.65 0 0 1 16.6 8.25V8.25A0.65 0.65 0 0 1 15.95 8.9H8.05A0.65 0.65 0 0 1 7.4 8.25V8.25A0.65 0.65 0 0 1 8.05 7.6ZM8.05 11.4H12.75A0.65 0.65 0 0 1 13.4 12.05V12.05A0.65 0.65 0 0 1 12.75 12.7H8.05A0.65 0.65 0 0 1 7.4 12.05V12.05A0.65 0.65 0 0 1 8.05 11.4Z"/>
+    <path d="M9.2 16.9L9.2 20.6L13.1 16.9Z"/>
+  </g>
+</svg>

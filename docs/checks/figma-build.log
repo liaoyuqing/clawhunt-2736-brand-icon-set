@@ -1,0 +1,37 @@
+Figma 组件页构建记录（订单 2736 / AC4）
+
+环境：Figma 桌面版（Windows），本地草稿文件，逐次运行插件重建。
+插件：figma-plugin/code.js（由 tools/build_figma_plugin.py 生成，DATA 载荷内联 48 个 SVG）
+页面：2736 图标组件（重复运行先清空同页内容，结果幂等）
+字体：figma.listAvailableFontsAsync() 按候选表 [Noto Sans SC, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Inter] 取第一个可用字体，本次命中 Noto Sans SC
+
+画板 1  component-page-24-objects-line-fill  1760 x 760
+  24 个 component set，figma.combineAsVariants([line, fill]) 生成两个 24 x 24 变体
+  变体命名：Style=line / Style=fill；组件集命名：ic-<slug>；每个组件集下方标注中文名与 ic-slug
+  实测：24 个组件集，48 个变体组件
+
+画板 2  variants-matrix-48-line-fill  1760 x 560
+  24 组 line / fill 实例左右对照，共 48 个实例
+
+画板 3  three-sizes-overview-24-48-96  1760 x 720
+  线性变体在 24 / 48 / 96 px 三档下各 24 个实例，共 72 个实例
+
+颜色：插件内 svgFor() 把 currentColor 替换为 #131822（Figma 不支持 currentColor）
+缩放：插件结束前 figma.viewport.scrollAndZoomIntoView([frameA])，截图按画板分别拍摄
+
+构建时间：2026-12-13 23:52:00
+
+截图证据（assets/，前 3 张为 Figma 画布截屏，后 2 张为预览页渲染副本）：
+- figma-component-page.png  2440 x 1380  269302 bytes  sha256=b9fca2dd0d287a8cd9732684bd5305cf5837826f2beaec97822d57e31f67c1bf
+  组件页：24 个组件集（8 x 3），每集 Style=line / Style=fill 两个变体，图层可见变体子节点
+- figma-variants-matrix.png  2440 x 1380  289895 bytes  sha256=33b9a69f5eee682d13275dff7a34ab470604eb2c45afcaf31490eb58e13b0c83
+  变体对照：24 组 line / fill 实例（48 个实例）
+- figma-three-sizes.png  2440 x 1380  273744 bytes  sha256=22398a218361b5ffe5ee79301f1484e6428aaf351a0b51a2b9b81d2bd5189dd7
+  三种尺寸总览：24 / 48 / 96 px 三档，每档 24 个线性图标
+- icon-set-line-and-fill.png  2744 x 832  172774 bytes  sha256=d1d094edc7d6c8072fe2613ee4e66f533fbf1822d6b3bb94da509f175da41733
+  浏览器预览渲染：48 个图标 line / fill 总览
+- icon-set-three-sizes.png  2744 x 1514  326506 bytes  sha256=e6b2fd08bc223f4fecda1ba686ba609384e7fc995ac6eef6093a310d4ac437ba
+  浏览器预览渲染：三种尺寸总览
+
+说明：Figma 文件为本地草稿，未发布共享链接；以上计数可在 Figma 中按图层与组件集逐一复核，
+也可由 tests/verify_figma_plugin.py 从插件载荷侧复算（24 组件集 / 48 变体 / 3 档 x 24 = 72 实例）。

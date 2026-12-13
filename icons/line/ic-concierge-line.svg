@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-concierge-line-title">
+  <title id="ic-concierge-line-title">管家</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.6 8.8A3 3 0 1 0 14.6 8.8A3 3 0 1 0 8.6 8.8Z"/>
+    <path d="M5.8 11.4A5.8 5.8 0 0 1 17.4 11.4"/>
+    <path d="M5.8 11.2H5.8A1.2 1.2 0 0 1 7 12.4V13.9A1.2 1.2 0 0 1 5.8 15.1H5.8A1.2 1.2 0 0 1 4.6 13.9V12.4A1.2 1.2 0 0 1 5.8 11.2Z"/>
+    <path d="M17.4 11.2H17.4A1.2 1.2 0 0 1 18.6 12.4V13.9A1.2 1.2 0 0 1 17.4 15.1H17.4A1.2 1.2 0 0 1 16.2 13.9V12.4A1.2 1.2 0 0 1 17.4 11.2Z"/>
+    <path d="M5.8 15.1C5.8 18.3 8.0 20.4 11.2 20.4H13.8"/>
+  </g>
+</svg>

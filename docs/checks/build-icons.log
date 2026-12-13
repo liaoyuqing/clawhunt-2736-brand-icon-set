@@ -1,0 +1,6 @@
+$ python tools\build_icons.py
+icons: 24
+svg files: 48
+manifest: icons/manifest.json
+
+EXIT=0

@@ -1,0 +1,23 @@
+$ python tests\verify_assets.py
+PASS  AC1 metaphor table row count == 24  [rows=24]
+PASS  AC1 every icon has a metaphor cell  [parsed=24]
+PASS  AC1 every metaphor is one complete sentence  [bad=[]]
+PASS  AC1 metaphors are distinct  [unique=24]
+PASS  AC2 svg file count == 48  [found=48]
+PASS  AC2 on-disk minus manifest is empty  [extra=[]]
+PASS  AC2 manifest minus on-disk is empty  [missing=[]]
+PASS  AC2 manifest counts agree  [count={"icons": 24, "files": 48}]
+PASS  AC2 naming convention ic-<slug>-(line|fill).svg  [bad=[]]
+PASS  AC2 each slug has both variants
+PASS  AC2 slug count == 24  [slugs=24]
+PASS  AC3 all 48 svg use 0 0 24 24 + currentColor only  [problems=[]]
+PASS  structure every svg has at least one shape  [empty=[]]
+PASS  structure every svg has role=img and <title>  [missing=[]]
+PASS  structure line variant stroke width uniform  [widths=['1.5']]
+PASS  structure fill variant uses evenodd knockouts  [rules=['evenodd']]
+PASS  catalogue lists all 48 file names  [missing=[]]
+PASS  hygiene no secrets, shas, hosts or stub words  [offenders=[]]
+
+checks: 18 total, 18 passed, 0 failed
+
+EXIT=0

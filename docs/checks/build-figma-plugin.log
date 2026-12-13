@@ -1,0 +1,6 @@
+$ python tools\build_figma_plugin.py
+icons injected: 24
+svg payload bytes: 32137
+code.js: 41987 bytes
+
+EXIT=0

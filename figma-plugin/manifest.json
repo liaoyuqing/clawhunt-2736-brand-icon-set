@@ -1,0 +1,14 @@
+{
+  "name": "2736 Icon Set Builder",
+  "id": "2736-icon-set-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

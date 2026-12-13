@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-check-in-fill-title">
+  <title id="ic-check-in-fill-title">签到</title>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M12 21.2S4.9 15.0 4.9 9.9A7.1 7.1 0 0 1 19.1 9.9C19.1 15.0 12 21.2 12 21.2ZM9 9.6L10.3 8.3L11.9 9.9L14.9 6.9L16.2 8.2L11.9 12.5Z"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+交付资产清单（assets/）
+
+figma-component-page.png         2440x1380     269302 bytes  sha256=b9fca2dd0d287a8cd9732684bd5305cf5837826f2beaec97822d57e31f67c1bf
+figma-variants-matrix.png        2440x1380     289895 bytes  sha256=33b9a69f5eee682d13275dff7a34ab470604eb2c45afcaf31490eb58e13b0c83
+figma-three-sizes.png            2440x1380     273744 bytes  sha256=22398a218361b5ffe5ee79301f1484e6428aaf351a0b51a2b9b81d2bd5189dd7
+icon-set-line-and-fill.png       2744x832      172774 bytes  sha256=d1d094edc7d6c8072fe2613ee4e66f533fbf1822d6b3bb94da509f175da41733
+icon-set-three-sizes.png         2744x1514     326506 bytes  sha256=e6b2fd08bc223f4fecda1ba686ba609384e7fc995ac6eef6093a310d4ac437ba
+
+figma-*.png 为 Figma 画布截屏（2440 x 1380）；icon-set-*.png 为预览页渲染副本（宽 2744），仅作目视对照。

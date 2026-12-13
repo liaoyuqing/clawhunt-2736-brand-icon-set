@@ -1,0 +1,5 @@
+$ python tools\build_preview.py
+preview/index.html bytes: 143175
+sections: 4
+
+EXIT=0

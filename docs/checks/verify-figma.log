@@ -1,0 +1,50 @@
+$ python tests\verify_figma_plugin.py
+plugin payload parses [order=24]                                 PASS 
+order has 24 unique slugs                                        PASS 
+icons payload has 24 entries                                     PASS got 24
+every slug resolved to a payload                                 PASS missing=[]
+every payload has line + fill svg                                PASS bad=[]
+all 48 payload svg use viewBox 0 0 24 24                         PASS bad=[]
+all 48 payload svg use currentColor                              PASS bad=[]
+plugin replaces currentColor for Figma (#131822)                 PASS 
+variant naming Style=line / Style=fill                           PASS 
+component sets combined via combineAsVariants                    PASS 
+frame component-page-24-objects-line-fill                        PASS 
+frame variants-matrix-48-line-fill                               PASS 
+frame three-sizes-overview-24-48-96                              PASS 
+three size bands 24 / 48 / 96                                    PASS got=['24', '48', '96']
+one instance per icon per size band (72 total)                   PASS 24 x 3 = 72
+idempotent rebuild clears page before layout                     PASS 
+screenshot figma-component-page.png exists and is 2440x1380 png  PASS (2440, 1380)
+screenshot figma-variants-matrix.png exists and is 2440x1380 png PASS (2440, 1380)
+screenshot figma-three-sizes.png exists and is 2440x1380 png     PASS (2440, 1380)
+
+inventory: 24 component sets, 48 variants, 72 size instances
+  ic-enterprise       会员企业
+  ic-member           会员
+  ic-contact          联系人
+  ic-contract         合同
+  ic-lease            租约
+  ic-workstation      工位
+  ic-office           独立办公室
+  ic-meeting-room     会议室
+  ic-event            活动
+  ic-registration     报名
+  ic-check-in         签到
+  ic-opportunity      商机
+  ic-resource-link    资源对接
+  ic-demand           需求
+  ic-kb-doc           知识库文档
+  ic-sop-flow         SOP 流程
+  ic-task             任务
+  ic-approval         审批
+  ic-billing          账单
+  ic-dashboard        管理驾驶舱
+  ic-tag              标签
+  ic-staff-ai         员工 AI 助手
+  ic-concierge        管家
+  ic-founder-podcast  创始人播客
+
+19 total, 19 passed, 0 failed
+
+EXIT=0

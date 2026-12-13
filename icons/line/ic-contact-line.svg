@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-contact-line-title">
+  <title id="ic-contact-line-title">联系人</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.35 9.4A2.85 2.85 0 1 0 12.05 9.4A2.85 2.85 0 1 0 6.35 9.4Z"/>
+    <path d="M3.6 19.8A5.6 5.6 0 0 1 14.8 19.8"/>
+    <path d="M14.9 7.9A2.2 2.2 0 1 0 19.3 7.9A2.2 2.2 0 1 0 14.9 7.9Z"/>
+    <path d="M15.6 12.3A4.5 4.5 0 0 1 20.1 16.8V19.7"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-founder-podcast-fill-title">
+  <title id="ic-founder-podcast-fill-title">创始人播客</title>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M12 2.8H12A2.6 2.6 0 0 1 14.6 5.4V9.4A2.6 2.6 0 0 1 12 12H12A2.6 2.6 0 0 1 9.4 9.4V5.4A2.6 2.6 0 0 1 12 2.8Z"/>
+    <path d="M12 15.4H12A0.7 0.7 0 0 1 12.7 16.1V18.9A0.7 0.7 0 0 1 12 19.6H12A0.7 0.7 0 0 1 11.3 18.9V16.1A0.7 0.7 0 0 1 12 15.4Z"/>
+    <path d="M9.9 19H14.1A0.7 0.7 0 0 1 14.8 19.7V19.7A0.7 0.7 0 0 1 14.1 20.4H9.9A0.7 0.7 0 0 1 9.2 19.7V19.7A0.7 0.7 0 0 1 9.9 19Z"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.0 10.8A5.0 5.0 0 0 0 17.0 10.8" stroke-width="2.0"/>
+    <path d="M18.4 6.4A4.6 4.6 0 0 1 18.4 13.0" stroke-width="2.0"/>
+    <path d="M5.6 6.4A4.6 4.6 0 0 0 5.6 13.0" stroke-width="2.0"/>
+  </g>
+</svg>

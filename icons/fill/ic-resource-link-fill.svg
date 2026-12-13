@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-resource-link-fill-title">
+  <title id="ic-resource-link-fill-title">资源对接</title>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M3 12A2.6 2.6 0 1 0 8.2 12A2.6 2.6 0 1 0 3 12Z"/>
+    <path d="M15.8 12A2.6 2.6 0 1 0 21 12A2.6 2.6 0 1 0 15.8 12Z"/>
+    <path d="M8.95 11.25H15.05A0.75 0.75 0 0 1 15.8 12V12A0.75 0.75 0 0 1 15.05 12.75H8.95A0.75 0.75 0 0 1 8.2 12V12A0.75 0.75 0 0 1 8.95 11.25Z"/>
+  </g>
+</svg>

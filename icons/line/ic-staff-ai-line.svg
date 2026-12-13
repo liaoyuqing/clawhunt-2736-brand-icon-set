@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-staff-ai-line-title">
+  <title id="ic-staff-ai-line-title">员工 AI 助手</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.5 8.4A2.9 2.9 0 1 0 13.3 8.4A2.9 2.9 0 1 0 7.5 8.4Z"/>
+    <path d="M4.4 20.4A6.0 6.0 0 0 1 16.4 20.4"/>
+    <path d="M18.6 2.2L19.35 4.05L21.2 4.8L19.35 5.55L18.6 7.4L17.85 5.55L16 4.8L17.85 4.05Z"/>
+  </g>
+</svg>

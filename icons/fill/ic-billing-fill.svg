@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-billing-fill-title">
+  <title id="ic-billing-fill-title">账单</title>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M5.9 3.4H18.1V20.6L16.07 19.15L14.03 20.6L12 19.15L9.97 20.6L7.93 19.15L5.9 20.6ZM9.2 7H14.8A0.6 0.6 0 0 1 15.4 7.6V7.6A0.6 0.6 0 0 1 14.8 8.2H9.2A0.6 0.6 0 0 1 8.6 7.6V7.6A0.6 0.6 0 0 1 9.2 7ZM9.2 10.2H14.8A0.6 0.6 0 0 1 15.4 10.8V10.8A0.6 0.6 0 0 1 14.8 11.4H9.2A0.6 0.6 0 0 1 8.6 10.8V10.8A0.6 0.6 0 0 1 9.2 10.2ZM9.2 13.4H12.4A0.6 0.6 0 0 1 13 14V14A0.6 0.6 0 0 1 12.4 14.6H9.2A0.6 0.6 0 0 1 8.6 14V14A0.6 0.6 0 0 1 9.2 13.4Z"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ic-dashboard-fill-title">
+  <title id="ic-dashboard-fill-title">管理驾驶舱</title>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M3.9 17.0A8.1 8.1 0 0 1 20.1 17.0L17.4 17.0A5.4 5.4 0 0 0 6.6 17.0Z"/>
+    <path d="M11.7 17L12.3 17L15.6 11.6Z"/>
+    <path d="M10.6 17A1.4 1.4 0 1 0 13.4 17A1.4 1.4 0 1 0 10.6 17Z"/>
+  </g>
+</svg>
