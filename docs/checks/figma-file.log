@@ -58,3 +58,54 @@ types summary: COMPONENT_SET=24 COMPONENT=48 INSTANCE=120 TEXT=103 FRAME=171 VEC
 instance breakdown: 48 (variants matrix: 24 icons x line/fill) + 72 (three sizes: 24 icons x 24/48/96) = 120
 
 说明：本日志只陈述 .fig 文件经 OpenPencil CLI 结构解析的结果，不表示已在 Figma Desktop 中打开验证。
+
+============================================================
+可复现性补充（返修1 预检后补录）：工具来源 / 安装 / 两条 npx 命令 / 节点口径
+============================================================
+
+## npm 包元数据（npm view 实测）
+$ npm view @open-pencil/cli@0.18.0 version homepage repository.url bin --json   EXIT=0
+{
+  "version": "0.18.0",
+  "homepage": "https://github.com/open-pencil/open-pencil#readme",
+  "repository.url": "git+https://github.com/open-pencil/open-pencil.git",
+  "bin": {
+    "openpencil": "bin/openpencil.js"
+  }
+}
+
+$ npm view openfig-core@0.4.1 version homepage repository.url --json   EXIT=0
+{
+  "version": "0.4.1",
+  "homepage": "https://github.com/OpenFig-org/openfig-core",
+  "repository.url": "git+https://github.com/OpenFig-org/openfig-core.git"
+}
+
+说明：@open-pencil/cli 是开源 OpenPencil 项目的 npm 包，bin 名为 openpencil；openfig-core 是独立 .fig 解析器。二者都不是 Figma 官方校验器。
+
+## ZIP 成员清单（python zipfile，压缩包 150358 字节，PK 开头）
+canvas.fig  file_size=103813  compress_size=103813
+thumbnail.png  file_size=45980  compress_size=45980
+meta.json  file_size=314  compress_size=203
+
+## 可复现命令 1：npx --yes @open-pencil/cli@0.18.0 info figma/2736-brand-icon-components.fig --json   EXIT=0
+{"pages":[{"id":"1797013706:1","name":"2736 图标组件","nodes":1299}],"totalNodes":1299,"types":{"FRAME":171,"TEXT":103,"COMPONENT_SET":24,"COMPONENT":48,"GROUP":176,"VECTOR":657,"INSTANCE":120},"fonts":["Noto Sans SC"]}
+
+## 可复现命令 2：npx --yes @open-pencil/cli@0.18.0 query figma/2736-brand-icon-components.fig //COMPONENT_SET --limit=100 --json   EXIT=0
+count=24
+{"count":24,"nodes":[{"id":"1797013706:20","name":"ic-enterprise","type":"COMPONENT_SET"},{"id":"1797013706:34","name":"ic-member","type":"COMPONENT_SET"},{"id":"1797013706:52","name":"ic-contact","type":"COMPONENT_SET"},{"id":"1797013706:69","name":"ic-contract","type":"COMPONENT_SET"},{"id":"1797013706:90","name":"ic-lease","type":"COMPONENT_SET"},{"id":"1797013706:107","name":"ic-workstation","type":"COMPONENT_SET"},{"id":"1797013706:121","name":"ic-office","type":"COMPONENT_SET"},{"id":"1797013706:140","name":"ic-meeting-room","type":"COMPONENT_SET"},{"id":"1797013706:157","name":"ic-event","type":"COMPONENT_SET"},{"id":"1797013706:172","name":"ic-registration","type":"COMPONENT_SET"},{"id":"1797013706:184","name":"ic-check-in","type":"COMPONENT_SET"},{"id":"1797013706:196","name":"ic-opportunity","type":"COMPONENT_SET"},{"id":"1797013706:211","name":"ic-resource-link","type":"COMPONENT_SET"},{"id":"1797013706:226","name":"ic-demand","type":"COMPONENT_SET"},{"id":"1797013706:240","name":"ic-kb-doc","type":"COMPONENT_SET"},{"id":"1797013706:261","name":"ic-sop-flow","type":"COMPONENT_SET"},{"id":"1797013706:283","name":"ic-task","type":"COMPONENT_SET"},{"id":"1797013706:299","name":"ic-approval","type":"COMPONENT_SET"},{"id":"1797013706:313","name":"ic-billing","type":"COMPONENT_SET"},{"id":"1797013706:330","name":"ic-dashboard","type":"COMPONENT_SET"},{"id":"1797013706:342","name":"ic-tag","type":"COMPONENT_SET"},{"id":"1797013706:357","name":"ic-staff-ai","type":"COMPONENT_SET"},{"id":"1797013706:377","name":"ic-concierge","type":"COMPONENT_SET"},{"id":"1797013706:399","name":"ic-founder-podcast","type":"COMPONENT_SET"}]}
+
+## 节点口径（tree --json 与 openfig-core 实测）
+npx --yes @open-pencil/cli@0.18.0 tree figma/2736-brand-icon-components.fig --json   EXIT=0
+traversal totalNodes=1299 (types: FRAME 171 / TEXT 103 / COMPONENT_SET 24 / COMPONENT 48 / GROUP 176 / VECTOR 657 / INSTANCE 120)
+120 个 INSTANCE 均带展开子树，其下后代共 724 个：FRAME 120 / GROUP 124 / VECTOR 480；非实例部分 575 个（575 + 724 = 1299）。
+
+npm install --no-save --no-package-lock openfig-core@0.4.1   EXIT=0
+node tools/fig_structure_audit.mjs figma/2736-brand-icon-components.fig   EXIT=0
+{
+  "header": {"prelude": "fig-kiwi", "version": 101},
+  "storedNodes": 578,
+  "types": {"CANVAS": 2, "DOCUMENT": 1, "FRAME": 127, "INSTANCE": 120, "SYMBOL": 48, "TEXT": 103, "VECTOR": 177}
+}
+说明：578 为文件内实际存储节点数（含 DOCUMENT/CANVAS，不做实例展开）；1299 为场景图遍历计数（不含页面/DOCUMENT，含实例展开子树）。两者口径不同。
+
