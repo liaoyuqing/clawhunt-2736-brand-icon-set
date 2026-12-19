@@ -13,16 +13,17 @@
 | 线性 SVG | `icons/line/ic-<slug>-line.svg` | 24 个 |
 | 面性 SVG | `icons/fill/ic-<slug>-fill.svg` | 24 个 |
 | 机器可读清单 | `icons/manifest.json` | 24 条记录 |
-| Figma 组件生成插件 | `figma-plugin/{manifest.json,code.js}` | 24 组件集 + 3 个画板 |
+| **Figma 源文件** | `figma/2736-brand-icon-components.fig` | 150358 字节；1 页，24 组件集（line / fill 双变体）+ 3 个画板 |
+| Figma 组件生成插件（可选重建） | `figma-plugin/{manifest.json,code.js}` | 24 组件集 + 3 个画板 |
 | Figma 组件页 / 变体对照 / 三种尺寸总览 截图 | `assets/figma-*.png` | 3 张，2440×1380 |
 | 浏览器预览总表 | `preview/index.html` | 自包含，直接双击打开 |
-| 验收脚本与日志 | `tests/`、`docs/checks/` | 2 个脚本，8 份实跑日志 |
+| 验收脚本与日志 | `tests/`、`docs/checks/` | 2 个脚本，9 份实跑日志（含 `figma-file.log`） |
 
 ## 2. 环境与依赖
 
 - Python **3.9+**，只用标准库（`json` / `re` / `pathlib` / `xml.etree`），无第三方包、无虚拟环境要求。
 - 浏览器（仅用于打开 `preview/index.html` 目视核对）。
-- Figma **桌面版**（仅重建组件页时需要）。插件源码随仓库，不依赖任何在线库或网络接口。
+- Figma **桌面版**（打开 `.fig` 源文件或重建组件页时需要）。`figma/` 源文件、插件源码均随仓库，不依赖任何在线库或网络接口。
 - 不联网、不读写数据库、不调用任何外部服务；仓库内无凭据、无账号信息。
 
 ## 3. 运行与测试
@@ -46,6 +47,20 @@ python tools/build_figma_plugin.py
 ```
 
 Windows 下 `python` 若指向 3.11+ 可直接运行；脚本内路径全部相对仓库根目录，不写绝对路径。
+
+### 用 Figma 打开 `.fig` 源文件
+
+```text
+Figma 桌面版 → File → Open file…（或 Import…）→ 选择仓库内 figma/2736-brand-icon-components.fig
+```
+
+`.fig` 内只有 1 页「2736 图标组件」，含 3 个顶层画板（结构见 `docs/checks/figma-file.log`）：
+
+1. `component-page-24-objects-line-fill`（1760×760）：24 个组件集 `ic-<slug>`，每个组件集的 `Style` 属性含 `line` 与 `fill` 两个变体；
+2. `variants-matrix-48-line-fill`（1760×560）：24 组 × line / fill 两个实例（48 个实例）的对照；
+3. `three-sizes-overview-24-48-96`（1760×720）：24 / 48 / 96 px 三档尺寸总览（每档 24 个实例，共 72 个实例）。
+
+结构解析结果：`COMPONENT_SET` 24、`COMPONENT` 48、`INSTANCE` 120（48 + 72）、`TEXT` 103，字体 Noto Sans SC；以上由 OpenPencil CLI 对 `.fig` 文件解析得出，未在 Figma Desktop 中实际打开验证。
 
 ### 在 Figma 中重建组件页
 
@@ -83,12 +98,13 @@ Figma 不支持 `currentColor`，插件按规范把路径颜色绑定为单色 `
 
 ### AC4 Figma 中 24 个组件都有 line 与 fill 两个变体，并附三种尺寸总览图
 
-- 入口：`figma-plugin/`（插件源码）+ `assets/figma-*.png`（构建结果截图）。
-- 操作：按第 3 节在 Figma 桌面版导入并运行插件，生成 24 个组件集（每集含 `Style=line` / `Style=fill` 两个变体）与三种尺寸总览画板。
+- 入口：**Figma 源文件 `figma/2736-brand-icon-components.fig`**（可直接用 Figma 桌面版打开/导入）；另有插件源码 `figma-plugin/`（可选重建）与构建截图 `assets/figma-*.png`。
+- 操作：Figma 桌面版 File → Open file… 选择 `.fig`；或用第 3 节的插件步骤在 Figma 中重建同一页面。
 - 实测证据：
-  - `assets/figma-component-page.png`：组件页画板，24 个组件集按 8×3 排布，左侧图层面板可见组件集下的 `fill` / `line` 变体节点；
-  - `assets/figma-variants-matrix.png`：变体对照画板，24 组 × 2 个实例 = 48 个实例，左 line 右 fill；
-  - `assets/figma-three-sizes.png`：三种尺寸总览画板，24 / 48 / 96 px 三档，每档 24 个线性图标；
+  - `figma/2736-brand-icon-components.fig`（150358 字节）：1 页「2736 图标组件」，`component-page-24-objects-line-fill` 画板内 24 个组件集 `ic-<slug>`，每个组件集 `Style` 属性含 `line` / `fill` 两个变体（48 个变体组件）；
+  - 同文件 `variants-matrix-48-line-fill` 画板：24 组变体对照共 48 个实例；`three-sizes-overview-24-48-96` 画板：24 / 48 / 96 px 三档，每档 24 个线性图标，共 72 个实例；全文件 120 个实例；
+  - `docs/checks/figma-file.log`：OpenPencil CLI 对 `.fig` 的结构解析（1 页、1299 节点、COMPONENT_SET 24 / COMPONENT 48 / INSTANCE 120 / TEXT 103，字体 Noto Sans SC，三画板 1760×760、1760×560、1760×720）与逐组件集 `Style=[line, fill]` 校验 24/24；该结果为文件结构解析，未在 Figma Desktop 中实际打开验证；
+  - `assets/figma-component-page.png`（组件页，左侧图层树可见 `fill` / `line` 变体子节点）、`assets/figma-variants-matrix.png`（48 实例对照）、`assets/figma-three-sizes.png`（三种尺寸总览整板）：插件运行截图；
   - `python tests/verify_figma_plugin.py` 校验插件载荷与画板定义（24 组件、48 变体、3 个画板、24/48/96 三档），并核对 3 张截图存在且为 2440×1380 PNG。
 - 插件构建数字：24 个组件集、48 个变体组件、72 个尺寸实例（24 图标 × 3 档）。
 
@@ -97,7 +113,8 @@ Figma 不支持 `currentColor`，插件按规范把路径颜色绑定为单色 `
 ```text
 icons/            line/ fill/ 各 24 个 SVG + manifest.json
 docs/             metaphors.md（隐喻表） icon-catalog.md（清单表） icon-spec.md（规范） checks/（实跑日志）
-figma-plugin/     manifest.json + code.js（含 48 个 SVG 内联载荷）
+figma/            2736-brand-icon-components.fig（Figma 源文件：1 页，24 组件集 × line/fill，3 画板）
+figma-plugin/     manifest.json + code.js（含 48 个 SVG 内联载荷，可选重建）
 tools/            build_icons.py icon_defs.py svgkit.py build_preview.py build_figma_plugin.py figma_plugin_template.js
 tests/            verify_assets.py（AC1–AC3 + 结构/清单/卫生） verify_figma_plugin.py（AC4 插件载荷与截图）
 preview/          index.html（自包含预览，含三档尺寸与深色底对照）
@@ -114,7 +131,7 @@ assets/           figma-*.png（组件页 / 变体对照 / 三种尺寸） icon-
 
 ## 7. 已知限制与对接说明
 
-- Figma 组件页由插件在本地 Figma 文件中生成，仓库交付的是插件源码与构建截图，没有发布对外共享的 Figma 链接；按第 3 节步骤可在任意 Figma 桌面版复现同一页面。
+- 仓库提供 `.fig` 源文件（`figma/2736-brand-icon-components.fig`，可用 Figma 桌面版 File → Open file 打开）以及插件源码、构建截图；未发布对外托管的 Figma 链接，按第 3 节步骤也可在任意 Figma 桌面版重建同一页面。
 - Figma 内路径颜色为单色 `#131822`（Figma 无 `currentColor`）；代码侧以 SVG 的 `currentColor` 为准。
 - 本组为纯静态图形资产，无后端接口、无数据库依赖；业务侧接入点只有两个：直接引用 `icons/` 下的 SVG，或在 Figma 中引用同名组件集。
 - 预览页与截图用于目视核对，不参与自动化断言；自动化断言全部落在 `tests/` 两个脚本上。

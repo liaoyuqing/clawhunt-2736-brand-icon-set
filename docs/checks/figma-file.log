@@ -1,0 +1,60 @@
+Figma 源文件结构校验（订单 2736 / 返修1 / AC4）
+file: figma/2736-brand-icon-components.fig
+bytes: 150358
+sha256: 2f7ad58c7faca16c84b5a3c5448737705857ec50c6678d90ee5cdfa8a24f475c
+magic: b'PK\x03\x04' (zip container)
+zip members: canvas.fig, meta.json, thumbnail.png
+
+## openpencil info --json   EXIT=0
+{"pages": ["2736 图标组件"], "pageCount": 1, "totalNodes": 1299, "types": {"FRAME": 171, "TEXT": 103, "COMPONENT_SET": 24, "COMPONENT": 48, "GROUP": 176, "VECTOR": 657, "INSTANCE": 120}, "fonts": ["Noto Sans SC"]}
+
+## openpencil pages   EXIT=0
+1 page
+
+[0] [page] "2736 图标组件" (1797013706:1)
+
+## openpencil tree --depth 1   EXIT=0
+[0] [page] "2736 图标组件" (1797013706:1)
+  [0] [frame] "component-page-24-objects-line-fill" (1797013706:2)
+  [1] [frame] "variants-matrix-48-line-fill" (1797013706:402)
+  [2] [frame] "three-sizes-overview-24-48-96" (1797013706:777)
+
+## 顶层画板（node --id）
+component-page-24-objects-line-fill    1760x760  childCount=74  EXIT=0
+variants-matrix-48-line-fill           1760x560  childCount=97  EXIT=0
+three-sizes-overview-24-48-96          1760x720  childCount=76  EXIT=0
+
+## query //COMPONENT_SET   count=24   EXIT=0
+names: ic-enterprise, ic-member, ic-contact, ic-contract, ic-lease, ic-workstation, ic-office, ic-meeting-room, ic-event, ic-registration, ic-check-in, ic-opportunity, ic-resource-link, ic-demand, ic-kb-doc, ic-sop-flow, ic-task, ic-approval, ic-billing, ic-dashboard, ic-tag, ic-staff-ai, ic-concierge, ic-founder-podcast
+
+## 每个组件集的变体属性（node --id，Style variantOptions）
+ic-enterprise          type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-member              type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-contact             type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-contract            type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-lease               type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-workstation         type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-office              type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-meeting-room        type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-event               type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-registration        type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-check-in            type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-opportunity         type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-resource-link       type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-demand              type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-kb-doc              type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-sop-flow            type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-task                type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-approval            type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-billing             type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-dashboard           type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-tag                 type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-staff-ai            type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-concierge           type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+ic-founder-podcast     type=COMPONENT_SET children=2 Style=['line', 'fill'] default=line
+
+sets with Style=[line, fill] and 2 children: 24/24  bad=[]
+types summary: COMPONENT_SET=24 COMPONENT=48 INSTANCE=120 TEXT=103 FRAME=171 VECTOR=657
+instance breakdown: 48 (variants matrix: 24 icons x line/fill) + 72 (three sizes: 24 icons x 24/48/96) = 120
+
+说明：本日志只陈述 .fig 文件经 OpenPencil CLI 结构解析的结果，不表示已在 Figma Desktop 中打开验证。
