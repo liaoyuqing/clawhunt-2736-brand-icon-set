@@ -1,0 +1,370 @@
+Figma 源文件复现链 · 干净克隆实跑记录（订单 2736 / 返修1 v3 / AC4）
+recorded_at_utc: 2026-12-19T12:46:52Z
+host: win32; fresh local clone of main; node_modules absent before npm ci; paths shown as .<repo>
+$ node --version
+v22.22.2
+EXIT=0
+
+$ npm --version
+11.12.1
+EXIT=0
+
+$ python --version
+Python 3.11.9
+EXIT=0
+
+node_modules exists before npm ci: False
+========================================================================
+STEP 1  npm ci   (install exactly from package-lock.json)
+========================================================================
+$ npm ci --no-audit --no-fund
+npm warn deprecated @sketch-hq/sketch-file-format-ts@6.5.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+added 191 packages in 31s
+EXIT=0
+
+node_modules exists after npm ci: True
+$ git status --porcelain
+EXIT=0
+
+tracked node_modules files: 
+========================================================================
+STEP 2  npm run verify:fig   (openfig-core 0.4.1: stored nodes + fig-kiwi header)
+========================================================================
+$ npm run verify:fig
+
+> clawhunt-2736-brand-icon-set@1.0.0 verify:fig
+> node tools/fig_structure_audit.mjs figma/2736-brand-icon-components.fig
+
+{
+  "file": "figma/2736-brand-icon-components.fig",
+  "bytes": 150358,
+  "header": {
+    "prelude": "fig-kiwi",
+    "version": 101
+  },
+  "storedNodes": 578,
+  "types": {
+    "CANVAS": 2,
+    "DOCUMENT": 1,
+    "FRAME": 127,
+    "INSTANCE": 120,
+    "SYMBOL": 48,
+    "TEXT": 103,
+    "VECTOR": 177
+  }
+}
+EXIT=0
+
+========================================================================
+STEP 3  npm run audit:fig    (@open-pencil/cli 0.18.0: info + query //COMPONENT_SET)
+========================================================================
+$ npm run audit:fig
+
+> clawhunt-2736-brand-icon-set@1.0.0 audit:fig
+> openpencil info figma/2736-brand-icon-components.fig --json && openpencil query figma/2736-brand-icon-components.fig //COMPONENT_SET --limit=100 --json
+
+{
+  "pages": [
+    {
+      "id": "1797013706:1",
+      "name": "2736 图标组件",
+      "nodes": 1299
+    }
+  ],
+  "totalNodes": 1299,
+  "types": {
+    "FRAME": 171,
+    "TEXT": 103,
+    "COMPONENT_SET": 24,
+    "COMPONENT": 48,
+    "GROUP": 176,
+    "VECTOR": 657,
+    "INSTANCE": 120
+  },
+  "fonts": [
+    "Noto Sans SC"
+  ]
+}
+{
+  "count": 24,
+  "nodes": [
+    {
+      "id": "1797013706:20",
+      "name": "ic-enterprise",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:34",
+      "name": "ic-member",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:52",
+      "name": "ic-contact",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:69",
+      "name": "ic-contract",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:90",
+      "name": "ic-lease",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:107",
+      "name": "ic-workstation",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:121",
+      "name": "ic-office",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:140",
+      "name": "ic-meeting-room",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:157",
+      "name": "ic-event",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:172",
+      "name": "ic-registration",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:184",
+      "name": "ic-check-in",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:196",
+      "name": "ic-opportunity",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:211",
+      "name": "ic-resource-link",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:226",
+      "name": "ic-demand",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:240",
+      "name": "ic-kb-doc",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:261",
+      "name": "ic-sop-flow",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:283",
+      "name": "ic-task",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:299",
+      "name": "ic-approval",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:313",
+      "name": "ic-billing",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:330",
+      "name": "ic-dashboard",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:342",
+      "name": "ic-tag",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:357",
+      "name": "ic-staff-ai",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:377",
+      "name": "ic-concierge",
+      "type": "COMPONENT_SET"
+    },
+    {
+      "id": "1797013706:399",
+      "name": "ic-founder-podcast",
+      "type": "COMPONENT_SET"
+    }
+  ]
+}
+EXIT=0
+
+========================================================================
+STEP 4  npm run snapshot:fig (regenerate docs/checks/figma-structure.json with pinned parsers)
+========================================================================
+snapshot sha256 before: 2d556ef146ca08fa3f90e1a2cdcf279f3dbe373bae087a0a19402a039952c35d
+$ npm run snapshot:fig
+
+> clawhunt-2736-brand-icon-set@1.0.0 snapshot:fig
+> node tools/fig_structure_snapshot.mjs
+
+wrote docs/checks/figma-structure.json: page=2736 图标组件 sets=24 variants=48 sceneNodes=1299 storedNodes=578
+EXIT=0
+
+snapshot sha256 after:  2d556ef146ca08fa3f90e1a2cdcf279f3dbe373bae087a0a19402a039952c35d
+snapshot unchanged after regeneration: True
+$ git status --porcelain
+EXIT=0
+
+git status --porcelain after snapshot regeneration (empty means snapshot is byte-identical to committed file): ''
+========================================================================
+STEP 5  python tools/verify_fig_archive.py   (stdlib only, no npm packages needed)
+========================================================================
+$ python tools/verify_fig_archive.py
+PASS .fig bytes == 150358 | 150358
+PASS .fig sha256 matches expected | 2f7ad58c7faca16c84b5a3c5448737705857ec50c6678d90ee5cdfa8a24f475c
+PASS ZIP contains exactly canvas.fig + meta.json + thumbnail.png | canvas.fig,thumbnail.png,meta.json
+PASS member bytes canvas.fig | 103813
+PASS member sha256 canvas.fig | ec809b4b272396a53ffef7cd7e8e86eb19573f00bec72654fe145e1813083c84
+PASS member bytes meta.json | 314
+PASS member sha256 meta.json | 75d61a77d191ddb67bd96dbc890f77d191c0c95038c9f948b21261ba6bcb529e
+PASS member bytes thumbnail.png | 45980
+PASS member sha256 thumbnail.png | 0f219704f96c5f339a3b27bc54b77b194f76aec34d99176fe9f3a642da79d5ac
+PASS canvas.fig header prelude=fig-kiwi version=101 (uint32 LE) | prelude=b'fig-kiwi' version=101
+PASS thumbnail.png valid PNG chunk walk, IHDR 410x512 | 410x512 chunks=10
+PASS meta.json thumbnail_size agrees with PNG 410x512 | {"height": 512, "width": 410}
+PASS snapshot schema | 2736-fig-structure/1
+PASS snapshot source.sha256/bytes == actual .fig | 2f7ad58c7faca16c... 150358
+PASS snapshot page name is the 2736 icon page | 1 page
+PASS package.json devDependencies pin exact versions | {"@open-pencil/cli": "0.18.0", "openfig-core": "0.4.1"}
+PASS package-lock pins @open-pencil/cli@0.18.0 with sha512 integrity | 0.18.0
+PASS package-lock pins openfig-core@0.4.1 with sha512 integrity | 0.4.1
+PASS snapshot scene parser == pinned @open-pencil/cli | 0.18.0
+PASS snapshot stored-node parser == pinned openfig-core | 0.4.1
+PASS both parsers self-declare official=false (not a Figma validator)
+PASS 3 artboards names / sizes / FRAME type match expected | component-page-24-objects-line-fill=1760x760, variants-matrix-48-line-fill=1760x560, three-sizes-overview-24-48-96=1760x720
+PASS instances on component-page-24-objects-line-fill | 0 {}
+PASS instances on variants-matrix-48-line-fill | 48 {"24x24": 48}
+PASS instances on three-sizes-overview-24-48-96 | 72 {"24x24": 24, "48x48": 24, "96x96": 24}
+PASS instance total == 48 matrix + 72 three-size == 120 | 120
+PASS manifest declares 24 icons x line/fill | icons=24
+PASS snapshot has 24 component sets | 24
+PASS component set names == manifest order (ic-<slug>, 24/24) | matches=24/24
+PASS every set has exactly 2 COMPONENT variants Style=line + Style=fill at 24x24 | good=24/24 bad=[]
+PASS variant components total == 48 | variants=48
+PASS scene tree totalNodes == 1299 | 1299
+PASS scene types == expected (COMPONENT_SET 24 / COMPONENT 48 / INSTANCE 120 ...) | {"COMPONENT": 48, "COMPONENT_SET": 24, "FRAME": 171, "GROUP": 176, "INSTANCE": 120, "TEXT": 103, "VECTOR": 657}
+PASS storedCounts.header agrees with canvas.fig binary header | {"prelude": "fig-kiwi", "version": 101}
+PASS stored nodes (no instance expansion) == 578 with expected type split | {"CANVAS": 2, "DOCUMENT": 1, "FRAME": 127, "INSTANCE": 120, "SYMBOL": 48, "TEXT": 103, "VECTOR": 177}
+summary: 35/35 passed, 0 failed
+note: stdlib check of container/hash/snapshot integrity; semantic decode from pinned openfig-core 0.4.1 and @open-pencil/cli 0.18.0; not a Figma validator
+EXIT=0
+
+========================================================================
+STEP 6  regression: python tests/verify_assets.py   (AC1-AC3 assets; expected 18/18)
+========================================================================
+$ python tests/verify_assets.py
+PASS  AC1 metaphor table row count == 24  [rows=24]
+PASS  AC1 every icon has a metaphor cell  [parsed=24]
+PASS  AC1 every metaphor is one complete sentence  [bad=[]]
+PASS  AC1 metaphors are distinct  [unique=24]
+PASS  AC2 svg file count == 48  [found=48]
+PASS  AC2 on-disk minus manifest is empty  [extra=[]]
+PASS  AC2 manifest minus on-disk is empty  [missing=[]]
+PASS  AC2 manifest counts agree  [count={"icons": 24, "files": 48}]
+PASS  AC2 naming convention ic-<slug>-(line|fill).svg  [bad=[]]
+PASS  AC2 each slug has both variants
+PASS  AC2 slug count == 24  [slugs=24]
+PASS  AC3 all 48 svg use 0 0 24 24 + currentColor only  [problems=[]]
+PASS  structure every svg has at least one shape  [empty=[]]
+PASS  structure every svg has role=img and <title>  [missing=[]]
+PASS  structure line variant stroke width uniform  [widths=['1.5']]
+PASS  structure fill variant uses evenodd knockouts  [rules=['evenodd']]
+PASS  catalogue lists all 48 file names  [missing=[]]
+PASS  hygiene no secrets, shas, hosts or stub words  [offenders=[]]
+
+checks: 18 total, 18 passed, 0 failed
+EXIT=0
+
+========================================================================
+STEP 7  regression: python tests/verify_figma_plugin.py (plugin payload + screenshots; expected 19/19)
+========================================================================
+$ python tests/verify_figma_plugin.py
+plugin payload parses [order=24]                                 PASS 
+order has 24 unique slugs                                        PASS 
+icons payload has 24 entries                                     PASS got 24
+every slug resolved to a payload                                 PASS missing=[]
+every payload has line + fill svg                                PASS bad=[]
+all 48 payload svg use viewBox 0 0 24 24                         PASS bad=[]
+all 48 payload svg use currentColor                              PASS bad=[]
+plugin replaces currentColor for Figma (#131822)                 PASS 
+variant naming Style=line / Style=fill                           PASS 
+component sets combined via combineAsVariants                    PASS 
+frame component-page-24-objects-line-fill                        PASS 
+frame variants-matrix-48-line-fill                               PASS 
+frame three-sizes-overview-24-48-96                              PASS 
+three size bands 24 / 48 / 96                                    PASS got=['24', '48', '96']
+one instance per icon per size band (72 total)                   PASS 24 x 3 = 72
+idempotent rebuild clears page before layout                     PASS 
+screenshot figma-component-page.png exists and is 2440x1380 png  PASS (2440, 1380)
+screenshot figma-variants-matrix.png exists and is 2440x1380 png PASS (2440, 1380)
+screenshot figma-three-sizes.png exists and is 2440x1380 png     PASS (2440, 1380)
+
+inventory: 24 component sets, 48 variants, 72 size instances
+  ic-enterprise       会员企业
+  ic-member           会员
+  ic-contact          联系人
+  ic-contract         合同
+  ic-lease            租约
+  ic-workstation      工位
+  ic-office           独立办公室
+  ic-meeting-room     会议室
+  ic-event            活动
+  ic-registration     报名
+  ic-check-in         签到
+  ic-opportunity      商机
+  ic-resource-link    资源对接
+  ic-demand           需求
+  ic-kb-doc           知识库文档
+  ic-sop-flow         SOP 流程
+  ic-task             任务
+  ic-approval         审批
+  ic-billing          账单
+  ic-dashboard        管理驾驶舱
+  ic-tag              标签
+  ic-staff-ai         员工 AI 助手
+  ic-concierge        管家
+  ic-founder-podcast  创始人播客
+
+19 total, 19 passed, 0 failed
+EXIT=0
+
+========================================================================
+SUMMARY exit codes
+========================================================================
+npm ci                                   EXIT=0
+npm run verify:fig                       EXIT=0
+npm run audit:fig                        EXIT=0
+npm run snapshot:fig                     EXIT=0
+python tools/verify_fig_archive.py       EXIT=0
+python tests/verify_assets.py            EXIT=0
+python tests/verify_figma_plugin.py      EXIT=0
+all commands exit 0: True
+
+snapshot sha256 (regenerated == committed): 2d556ef146ca08fa3f90e1a2cdcf279f3dbe373bae087a0a19402a039952c35d
+note: semantic decode is from third-party openfig-core 0.4.1 and @open-pencil/cli 0.18.0, not a Figma validator;
+      Figma Desktop opening was NOT performed in this run or in this delivery.

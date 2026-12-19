@@ -1,0 +1,17 @@
+{
+  "name": "clawhunt-2736-brand-icon-set",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2736 S2-BRAND-011 brand icon set: reproducible structural audit of the .fig source",
+  "license": "MIT",
+  "scripts": {
+    "verify:fig": "node tools/fig_structure_audit.mjs figma/2736-brand-icon-components.fig",
+    "audit:fig": "openpencil info figma/2736-brand-icon-components.fig --json && openpencil query figma/2736-brand-icon-components.fig //COMPONENT_SET --limit=100 --json",
+    "snapshot:fig": "node tools/fig_structure_snapshot.mjs",
+    "verify:archive": "python tools/verify_fig_archive.py"
+  },
+  "devDependencies": {
+    "@open-pencil/cli": "0.18.0",
+    "openfig-core": "0.4.1"
+  }
+}

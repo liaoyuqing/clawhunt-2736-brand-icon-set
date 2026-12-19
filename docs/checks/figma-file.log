@@ -109,3 +109,16 @@ node tools/fig_structure_audit.mjs figma/2736-brand-icon-components.fig   EXIT=0
 }
 说明：578 为文件内实际存储节点数（含 DOCUMENT/CANVAS，不做实例展开）；1299 为场景图遍历计数（不含页面/DOCUMENT，含实例展开子树）。两者口径不同。
 
+============================================================
+返修1 v3 补充（固定版本依赖链路；不删除上面的探索记录）
+============================================================
+
+上面的 npx / npm install --no-save 输出是前期探索记录。现在仓库已加入 package.json + package-lock.json：
+  npm ci                    # 按 lock 安装 @open-pencil/cli@0.18.0 与 openfig-core@0.4.1（含传递依赖，sha512 完整性）
+  npm run verify:fig        # openfig-core：storedNodes 578 / header fig-kiwi 101
+  npm run audit:fig         # openpencil info + query //COMPONENT_SET：1 页 / totalNodes 1299 / count 24
+  npm run snapshot:fig      # 重建 docs/checks/figma-structure.json（550 行，含 24 组件集及各自 2 个变体）
+  python tools/verify_fig_archive.py   # 零 npm 依赖：容器 / 哈希 / PNG / header / 快照交叉断言，35 项 PASS
+最新干净克隆实跑记录（npm ci 安装结果、各脚本完整输出）见 docs/checks/figma-repro-v3.log。
+
+

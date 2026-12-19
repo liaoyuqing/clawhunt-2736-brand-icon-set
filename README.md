@@ -14,17 +14,18 @@
 | 面性 SVG | `icons/fill/ic-<slug>-fill.svg` | 24 个 |
 | 机器可读清单 | `icons/manifest.json` | 24 条记录 |
 | **Figma 源文件** | `figma/2736-brand-icon-components.fig` | 150358 字节；1 页，24 组件集（line / fill 双变体）+ 3 个画板 |
+| `.fig` 复现工具链 | `package.json`、`package-lock.json`、`tools/fig_structure_audit.mjs`、`tools/fig_structure_snapshot.mjs`、`tools/verify_fig_archive.py`、`docs/checks/figma-structure.json` | 固定版本 npm 解析器（`npm ci`）+ 零依赖 Python 容器/快照校验 |
 | Figma 组件生成插件（可选重建） | `figma-plugin/{manifest.json,code.js}` | 24 组件集 + 3 个画板 |
 | Figma 组件页 / 变体对照 / 三种尺寸总览 截图 | `assets/figma-*.png` | 3 张，2440×1380 |
 | 浏览器预览总表 | `preview/index.html` | 自包含，直接双击打开 |
-| 验收脚本与日志 | `tests/`、`docs/checks/` | 2 个脚本，9 份实跑日志（含 `figma-file.log`） |
+| 验收脚本与日志 | `tests/`、`docs/checks/` | 2 个 Python 验收脚本；实跑日志在 `docs/checks/`（含 `figma-file.log`、`figma-repro-v3.log`） |
 
 ## 2. 环境与依赖
 
 - Python **3.9+**，只用标准库（`json` / `re` / `pathlib` / `xml.etree`），无第三方包、无虚拟环境要求。
 - 浏览器（仅用于打开 `preview/index.html` 目视核对）。
 - Figma **桌面版**（打开 `.fig` 源文件或重建组件页时需要）。`figma/` 源文件、插件源码均随仓库，不依赖任何在线库或网络接口。
-可选：Node.js 18+ 与 npm，仅在复现 `.fig` 结构校验（第 3 节「复现 `.fig` 结构校验」）时需要；48 个 SVG 的构建与验收脚本只用 Python 标准库。
+可选：Node.js 18+ 与 npm，仅在复现 `.fig` 语义结构校验时需要（`npm ci` 按 `package-lock.json` 安装固定版本，见第 3 节「复现 `.fig` 结构校验」）；容器 / 哈希 / 快照完整性校验 `python tools/verify_fig_archive.py` 只用 Python 标准库，48 个 SVG 的构建与验收脚本也只用 Python 标准库。
 - 不联网、不读写数据库、不调用任何外部服务；仓库内无凭据、无账号信息。
 
 ## 3. 运行与测试
@@ -63,28 +64,29 @@ Figma 桌面版 → File → Open file…（或 Import…）→ 选择仓库内 
 
 结构解析结果：`COMPONENT_SET` 24、`COMPONENT` 48、`INSTANCE` 120（48 + 72）、`TEXT` 103，字体 Noto Sans SC；以上由 OpenPencil CLI 对 `.fig` 文件解析得出，未在 Figma Desktop 中实际打开验证。
 
-### 复现 `.fig` 结构校验（独立工具，可复现）
+### 复现 `.fig` 结构校验（固定版本依赖 + 零依赖容器校验）
 
-- **工具来源**：`@open-pencil/cli` 0.18.0 是开源 OpenPencil 项目的 npm 包（项目仓库 <https://github.com/open-pencil/open-pencil>，包内可执行文件名为 `openpencil`）。`npm view @open-pencil/cli@0.18.0 version homepage repository.url` 实测输出：`version = '0.18.0'`、`homepage = 'https://github.com/open-pencil/open-pencil#readme'`、`repository.url = 'git+https://github.com/open-pencil/open-pencil.git'`。它是独立的 `fig-kiwi` 文件解析器，**不是 Figma 官方校验器**，也不代表已在 Figma Desktop 中打开验证。
-- **安装方式（任选其一）**：`npm install @open-pencil/cli@0.18.0` 后运行 `npx openpencil …`；或不安装，直接用 `npx --yes @open-pencil/cli@0.18.0 …`。需要 Node.js 18+ 与可访问 npm 源。
-- **两条实测命令**（在仓库根目录运行，均退出码 0，完整输出见 `docs/checks/figma-file.log`）：
+以下命令均在仓库根目录执行。两条线互不依赖：
 
-  ```bash
-  npx --yes @open-pencil/cli@0.18.0 info figma/2736-brand-icon-components.fig --json
-  npx --yes @open-pencil/cli@0.18.0 query figma/2736-brand-icon-components.fig //COMPONENT_SET --limit=100 --json
-  ```
+- **语义解码（需 Node.js 18+ 与 npm）**：`package.json` 的 `devDependencies` 精确固定 `@open-pencil/cli@0.18.0`（开源 OpenPencil 项目的 npm 包，bin 名 `openpencil`，项目仓库 <https://github.com/open-pencil/open-pencil>）与 `openfig-core@0.4.1`（独立 `.fig` 解析器，项目仓库 <https://github.com/OpenFig-org/openfig-core>）。`package-lock.json`（lockfileVersion 3，192 个包条目含根）锁定全部传递依赖的版本与 sha512 完整性；`npm ci` 只按 lock 安装，不再解析版本范围。二者都是第三方开源解析器，**不是 Figma 官方校验器**，也不代表已在 Figma Desktop 中打开。
+- **容器 / 哈希 / 快照完整性（零 npm 依赖）**：`python tools/verify_fig_archive.py` 只用 Python 标准库（`zipfile` / `hashlib` / `struct` / `json`）。
 
-  `info` 输出 1 页、`totalNodes: 1299`、`types`（FRAME 171 / TEXT 103 / COMPONENT_SET 24 / COMPONENT 48 / GROUP 176 / VECTOR 657 / INSTANCE 120）、字体 `Noto Sans SC`；`query` 返回 `count: 24` 个 `COMPONENT_SET`。逐组件集 `Style=[line, fill]` 与 2 个子变体的校验（24/24）见日志。
-- **字节与节点口径（为什么不是「150358 字节里存了 1299 个节点」）**：`.fig` 是 ZIP 容器，共 150358 字节，成员为 `canvas.fig`（103813 字节，未压缩存储）、`thumbnail.png`（45980 字节，未压缩）与 `meta.json`（314 字节，压缩后 203 字节）。`canvas.fig` 是 `fig-kiwi` version 101 的二进制画布数据。`openpencil info` 的 `totalNodes: 1299` 是 `get_document_info` 从每个页面的子节点递归遍历场景图得到的计数（不把页面/DOCUMENT 节点计入）：其中 575 个对应文件内实际存储的非容器节点，另外 724 个是 120 个 `INSTANCE` 节点展开后的子树节点（`npx --yes @open-pencil/cli@0.18.0 tree figma/2736-brand-icon-components.fig --json` 实测：实例下 FRAME 120、GROUP 124、VECTOR 480）。若只数文件内**实际存储**的节点（不做实例展开，含 DOCUMENT/CANVAS），用 `openfig-core` 0.4.1（npm 包，<https://github.com/OpenFig-org/openfig-core>）解析得到 **578** 个：DOCUMENT 1 / CANVAS 2 / FRAME 127 / TEXT 103 / INSTANCE 120 / SYMBOL 48 / VECTOR 177（类型映射与 OpenPencil 不同：存储层的 SYMBOL 48 对应场景图的 COMPONENT 48）。
-- **复现 578 与 ZIP 成员**：
+```bash
+npm ci                               # 按 package-lock.json 安装固定版本；node_modules/ 已被 .gitignore 忽略
+npm run verify:fig                   # openfig-core：storedNodes 578，header fig-kiwi 101
+npm run audit:fig                    # openpencil info + query //COMPONENT_SET：1 页 / totalNodes 1299 / count 24
+npm run snapshot:fig                 # 用固定版本解析器重建 docs/checks/figma-structure.json
+python tools/verify_fig_archive.py   # 35 项 PASS：.fig 身份、ZIP 成员、PNG、header、快照交叉断言
+```
 
-  ```bash
-  npm install --no-save --no-package-lock openfig-core@0.4.1
-  node tools/fig_structure_audit.mjs figma/2736-brand-icon-components.fig
-  python -c "import zipfile; [print(i.filename, i.file_size, i.compress_size) for i in zipfile.ZipFile('figma/2736-brand-icon-components.fig').infolist()]"
-  ```
+以上命令在干净克隆中的实测输出（`npm ci` 安装结果、`verify:fig` 的 `storedNodes: 578`、`audit:fig` 的 `totalNodes: 1299`、`snapshot:fig` 写出结果、`verify_fig_archive.py` 的 35/35）见 `docs/checks/figma-repro-v3.log`；早期探索性 `npx` 输出保留在 `docs/checks/figma-file.log`。
 
-  `tools/fig_structure_audit.mjs` 只读 `.fig` 并打印 `header`、`storedNodes` 与各类型计数；安装依赖时 `node_modules/` 已被 `.gitignore` 忽略，不会进入仓库。
+- **`verify:fig` 预期**（`tools/fig_structure_audit.mjs`，约 25 行，导入 `parseFig`）：`{"file":"figma/...","bytes":150358,"header":{"prelude":"fig-kiwi","version":101},"storedNodes":578,"types":{"CANVAS":2,"DOCUMENT":1,"FRAME":127,"INSTANCE":120,"SYMBOL":48,"TEXT":103,"VECTOR":177}}`。
+- **`audit:fig` 预期**：`info --json` 输出 1 页、`totalNodes: 1299`、`types`（FRAME 171 / TEXT 103 / COMPONENT_SET 24 / COMPONENT 48 / GROUP 176 / VECTOR 657 / INSTANCE 120）与字体 `Noto Sans SC`；`query` 返回 `count: 24` 个 `COMPONENT_SET`。
+- **`docs/checks/figma-structure.json`（约 11.7 KB，550 行）**是语义解码快照：`source.sha256` 绑定 `.fig` 字节；`page.name` 为「2736 图标组件」；`artboards[]` 列出三张画板的名字、类型、尺寸、子节点数、实例数、实例尺寸分布；`componentSets.items[]` 列出 24 个组件集及各自的 `Style=line` / `Style=fill` 两个 `COMPONENT` 变体（每个 24×24）；`allHaveStyleLineAndFill: true`；`sceneCounts` 为场景图遍历口径（1299 节点），`storedCounts` 为 openfig-core 存储口径（578 节点，header 101）。它由 `npm run snapshot:fig` 重建，预期写回内容与仓库内一致。
+- `python tools/verify_fig_archive.py` 不信任声明，而是把提交的 `.fig` 字节（SHA-256 `2f7ad58c7faca16c...`，150358 字节）与快照、`icons/manifest.json`、`package.json`、`package-lock.json` 逐项交叉断言；它**不做** fig-kiwi 语义解码，不验证显示效果。
+- 节点口径仍有两种：`totalNodes: 1299` 是 OpenPencil 的场景图遍历计数（含 120 个 `INSTANCE` 展开后的子树 724 个，非实例 575 个）；`openfig-core` 的 `storedNodes: 578` 是文件内实际存储节点（含 DOCUMENT 1 / CANVAS 2，不展开实例；`SYMBOL` 48 对应场景图 `COMPONENT` 48）。两者不是同一口径。
+- ZIP 成员（`python tools/verify_fig_archive.py` 实测）：`canvas.fig` 103813 字节 / `thumbnail.png` 45980 字节 / `meta.json` 314 字节（压缩后 203）；`canvas.fig` 头为 `fig-kiwi` + 小端 uint32 101，`thumbnail.png` 的 IHDR 为 410×512，`meta.json` 的 `client_meta.thumbnail_size` 同为 410×512。
 
 ### 在 Figma 中重建组件页
 
@@ -136,11 +138,14 @@ Figma 不支持 `currentColor`，插件按规范把路径颜色绑定为单色 `
 
 ```text
 icons/            line/ fill/ 各 24 个 SVG + manifest.json
-docs/             metaphors.md（隐喻表） icon-catalog.md（清单表） icon-spec.md（规范） checks/（实跑日志）
+docs/             metaphors.md（隐喻表） icon-catalog.md（清单表） icon-spec.md（规范） checks/（实跑日志 + figma-structure.json 结构快照）
 figma/            2736-brand-icon-components.fig（Figma 源文件：1 页，24 组件集 × line/fill，3 画板）
 figma-plugin/     manifest.json + code.js（含 48 个 SVG 内联载荷，可选重建）
 tools/            build_icons.py icon_defs.py svgkit.py build_preview.py build_figma_plugin.py figma_plugin_template.js
-                  fig_structure_audit.mjs（可选：用 openfig-core 复现 .fig 存储节点计数）
+                  fig_structure_audit.mjs（openfig-core 存储节点计数） fig_structure_snapshot.mjs（重建结构快照）
+                  verify_fig_archive.py（零依赖：容器/哈希/快照交叉校验）
+package.json      npm scripts：verify:fig / audit:fig / snapshot:fig / verify:archive；devDependencies 固定两个解析器版本
+package-lock.json 锁定传递依赖版本与 sha512 完整性（npm ci 用）
 tests/            verify_assets.py（AC1–AC3 + 结构/清单/卫生） verify_figma_plugin.py（AC4 插件载荷与截图）
 preview/          index.html（自包含预览，含三档尺寸与深色底对照）
 assets/           figma-*.png（组件页 / 变体对照 / 三种尺寸） icon-set-*.png（总览渲染）
@@ -156,7 +161,7 @@ assets/           figma-*.png（组件页 / 变体对照 / 三种尺寸） icon-
 
 ## 7. 已知限制与对接说明
 
-- 仓库提供 `.fig` 源文件（`figma/2736-brand-icon-components.fig`，可用 Figma 桌面版 File → Open file 打开）以及插件源码、构建截图；未发布对外托管的 Figma 链接，按第 3 节步骤也可在任意 Figma 桌面版重建同一页面。
+- 仓库提供 `.fig` 源文件（`figma/2736-brand-icon-components.fig`，可用 Figma 桌面版 File → Open file 打开）以及插件源码、构建截图；未发布对外托管的 Figma 链接，按第 3 节步骤也可在任意 Figma 桌面版重建同一页面。`.fig` 的结构结论来自 `openfig-core` 与 `@open-pencil/cli` 两个第三方开源解析器（固定版本），未在 Figma Desktop 中实际打开验证。
 - Figma 内路径颜色为单色 `#131822`（Figma 无 `currentColor`）；代码侧以 SVG 的 `currentColor` 为准。
 - 本组为纯静态图形资产，无后端接口、无数据库依赖；业务侧接入点只有两个：直接引用 `icons/` 下的 SVG，或在 Figma 中引用同名组件集。
 - 预览页与截图用于目视核对，不参与自动化断言；自动化断言全部落在 `tests/` 两个脚本上。

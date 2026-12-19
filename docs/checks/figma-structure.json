@@ -1,0 +1,550 @@
+{
+  "schema": "2736-fig-structure/1",
+  "source": {
+    "file": "figma/2736-brand-icon-components.fig",
+    "bytes": 150358,
+    "sha256": "2f7ad58c7faca16c84b5a3c5448737705857ec50c6678d90ee5cdfa8a24f475c"
+  },
+  "parsers": {
+    "scene": {
+      "package": "@open-pencil/cli",
+      "version": "0.18.0",
+      "command": "openpencil tree figma/2736-brand-icon-components.fig --json",
+      "official": false
+    },
+    "stored": {
+      "package": "openfig-core",
+      "version": "0.4.1",
+      "command": "node tools/fig_structure_audit.mjs figma/2736-brand-icon-components.fig",
+      "official": false
+    }
+  },
+  "page": {
+    "name": "2736 图标组件"
+  },
+  "artboards": [
+    {
+      "name": "component-page-24-objects-line-fill",
+      "type": "FRAME",
+      "width": 1760,
+      "height": 760,
+      "childCount": 74,
+      "instanceCount": 0,
+      "instanceDims": {}
+    },
+    {
+      "name": "variants-matrix-48-line-fill",
+      "type": "FRAME",
+      "width": 1760,
+      "height": 560,
+      "childCount": 97,
+      "instanceCount": 48,
+      "instanceDims": {
+        "24x24": 48
+      }
+    },
+    {
+      "name": "three-sizes-overview-24-48-96",
+      "type": "FRAME",
+      "width": 1760,
+      "height": 720,
+      "childCount": 76,
+      "instanceCount": 72,
+      "instanceDims": {
+        "24x24": 24,
+        "48x48": 24,
+        "96x96": 24
+      }
+    }
+  ],
+  "componentSets": {
+    "count": 24,
+    "allHaveStyleLineAndFill": true,
+    "items": [
+      {
+        "name": "ic-enterprise",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-member",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-contact",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-contract",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-lease",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-workstation",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-office",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-meeting-room",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-event",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-registration",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-check-in",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-opportunity",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-resource-link",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-demand",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-kb-doc",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-sop-flow",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-task",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-approval",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-billing",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-dashboard",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-tag",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-staff-ai",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-concierge",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "name": "ic-founder-podcast",
+        "width": 24,
+        "height": 24,
+        "variants": [
+          {
+            "name": "Style=line",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          },
+          {
+            "name": "Style=fill",
+            "type": "COMPONENT",
+            "width": 24,
+            "height": 24
+          }
+        ]
+      }
+    ]
+  },
+  "sceneCounts": {
+    "totalNodes": 1299,
+    "types": {
+      "COMPONENT": 48,
+      "COMPONENT_SET": 24,
+      "FRAME": 171,
+      "GROUP": 176,
+      "INSTANCE": 120,
+      "TEXT": 103,
+      "VECTOR": 657
+    }
+  },
+  "storedCounts": {
+    "nodes": 578,
+    "types": {
+      "CANVAS": 2,
+      "DOCUMENT": 1,
+      "FRAME": 127,
+      "INSTANCE": 120,
+      "SYMBOL": 48,
+      "TEXT": 103,
+      "VECTOR": 177
+    },
+    "header": {
+      "prelude": "fig-kiwi",
+      "version": 101
+    }
+  }
+}
